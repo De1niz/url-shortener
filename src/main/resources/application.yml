@@ -1,0 +1,33 @@
+spring:
+  application:
+    name: url-shortener
+  datasource:
+    url: jdbc:h2:mem:shortener;DB_CLOSE_DELAY=-1
+    username: sa
+    password:
+  jpa:
+    hibernate:
+      ddl-auto: update
+    open-in-view: false
+  cache:
+    # In-memory cache by default; the "redis" profile switches to Redis.
+    type: simple
+  data:
+    redis:
+      repositories:
+        enabled: false
+
+app:
+  base-url: ${BASE_URL:http://localhost:8080}
+  rate-limit:
+    capacity: 20
+    refill-per-minute: 10
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health
+  health:
+    redis:
+      enabled: false

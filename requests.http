@@ -1,0 +1,20 @@
+### Try the API from IntelliJ IDEA: click the green arrow next to each request.
+
+### Shorten a URL
+POST http://localhost:8080/api/links
+Content-Type: application/json
+
+{"url": "https://github.com/De1niz"}
+
+### Shorten with your own alias, valid for 30 days
+POST http://localhost:8080/api/links
+Content-Type: application/json
+
+{"url": "https://github.com/De1niz/OnlineCodeExecuter", "alias": "code-ide", "expiresInDays": 30}
+
+### Follow it (IntelliJ shows the 302 and the Location header)
+GET http://localhost:8080/code-ide
+Referer: https://www.linkedin.com/
+
+### See its statistics
+GET http://localhost:8080/api/links/code-ide/stats
